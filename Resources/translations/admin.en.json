@@ -13,5 +13,7 @@
   "sulu_automation.publish_at_date_info": "Once the request is approved, the content is published at this date.",
   "sulu_automation.publish_on": "Publish on {date}",
   "sulu_automation.publish_automatically": "Publish automatically",
-  "sulu_automation.publish_scheduled": "Scheduled to publish on {date}"
+  "sulu_automation.publish_scheduled": "Scheduled to publish on {date}",
+  "sulu_automation.publish_at": "Publish at",
+  "sulu_automation.publish_at_schedule": "Date and time"
 }

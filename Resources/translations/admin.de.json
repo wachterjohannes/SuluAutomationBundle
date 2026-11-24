@@ -13,5 +13,7 @@
   "sulu_automation.publish_at_date_info": "Sobald die Anfrage genehmigt ist, wird der Inhalt zu diesem Zeitpunkt veröffentlicht.",
   "sulu_automation.publish_on": "Am {date} veröffentlichen",
   "sulu_automation.publish_automatically": "Automatisch publizieren",
-  "sulu_automation.publish_scheduled": "Veröffentlichung geplant für {date}"
+  "sulu_automation.publish_scheduled": "Veröffentlichung geplant für {date}",
+  "sulu_automation.publish_at": "Veröffentlichen am",
+  "sulu_automation.publish_at_schedule": "Datum und Uhrzeit"
 }
