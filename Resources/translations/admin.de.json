@@ -15,5 +15,7 @@
   "sulu_automation.publish_automatically": "Automatisch publizieren",
   "sulu_automation.publish_scheduled": "Veröffentlichung geplant für {date}",
   "sulu_automation.publish_at": "Veröffentlichen am",
-  "sulu_automation.publish_at_schedule": "Datum und Uhrzeit"
+  "sulu_automation.publish_at_schedule": "Datum und Uhrzeit",
+  "sulu_automation.publish_at_required": "Wähle das Veröffentlichungsdatum oder schalte \"Automatisch publizieren\" aus.",
+  "sulu_automation.publish_at_in_past": "Wähle ein Datum in der Zukunft oder schalte \"Automatisch publizieren\" aus."
 }

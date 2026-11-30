@@ -39,8 +39,8 @@ use Sulu\Bundle\AutomationBundle\Tasks\Manager\TaskManager;
 use Sulu\Bundle\AutomationBundle\Tasks\Scheduler\TaskScheduler;
 use Sulu\Content\Application\WorkflowTransitionRequest\Event\WorkflowTransitionRequestActionEvent;
 use Sulu\Content\Application\WorkflowTransitionRequest\Event\WorkflowTransitionRequestCancelledEvent;
+use Sulu\Content\Application\WorkflowTransitionRequest\Event\WorkflowTransitionRequestFinalizingEvent;
 use Sulu\Content\Application\WorkflowTransitionRequest\Event\WorkflowTransitionRequestSettledEvent;
-use Sulu\Content\Domain\Model\WorkflowInterface;
 
 return static function(ContainerConfigurator $container) {
     $services = $container->services();
@@ -218,14 +218,7 @@ return static function(ContainerConfigurator $container) {
         ]);
 
     $services->set('sulu_automation.request_for_publishing.request_data_validator', PublishAtRequestDataValidator::class)
-        ->tag('kernel.event_listener', [
-            'event' => 'workflow.content_workflow.transition.' . WorkflowInterface::WORKFLOW_TRANSITION_REQUEST_FOR_REVIEW,
-            'priority' => 100,
-        ])
-        ->tag('kernel.event_listener', [
-            'event' => 'workflow.content_workflow.transition.' . WorkflowInterface::WORKFLOW_TRANSITION_REQUEST_FOR_REVIEW_DRAFT,
-            'priority' => 100,
-        ])
+        ->tag('kernel.event_listener', ['event' => WorkflowTransitionRequestFinalizingEvent::class])
         ->tag('sulu.context', ['context' => 'admin']);
 
     $services->set('sulu_automation.request_for_publishing.publish_at_scheduler', PublishAtScheduler::class)
