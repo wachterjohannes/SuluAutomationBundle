@@ -90,7 +90,8 @@ class PublishAtAction implements WorkflowTransitionRequestActionInterface
      */
     public function replacesPublish(WorkflowTransitionRequest $request): bool
     {
-        if (!$this->targets->supports($request->getResourceKey())) {
+        // a created request has no data yet and takes over nothing until the requester has sent the form
+        if (!$request->isReviewable() || !$this->targets->supports($request->getResourceKey())) {
             return false;
         }
 

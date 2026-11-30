@@ -28,6 +28,7 @@ use Sulu\Bundle\AutomationBundle\Tasks\Model\TaskRepositoryInterface;
 use Sulu\Component\Security\Authorization\PermissionTypes;
 use Sulu\Content\Application\RequestWorkflow\WorkflowTransitionRequestStatusResolverInterface;
 use Sulu\Content\Domain\Model\WorkflowTransitionRequest\WorkflowTransitionRequest;
+use Sulu\Content\Domain\Value\WorkflowTransitionRequest\WorkflowTransitionRequestPlaceEnum;
 use Sulu\Content\Domain\Value\WorkflowTransitionRequest\WorkflowTransitionRequestStatusEnum;
 use Sulu\Page\Domain\Model\PageInterface;
 use Symfony\Component\HttpFoundation\Request;
@@ -81,6 +82,14 @@ class PublishAtActionTest extends TestCase
     public function testLeavesThePublishOfContentWithoutAPublishTask(): void
     {
         $this->assertFalse($this->createAction()->replacesPublish($this->createRequest(resourceKey: 'products')));
+    }
+
+    public function testDoesNotReplaceThePublishForARequestThatIsOnlyCreated(): void
+    {
+        $request = new WorkflowTransitionRequest('pages', 'page-uuid', 'en', 'review', WorkflowTransitionRequestPlaceEnum::CREATED);
+        $request->setData(['publishAutomatically' => true, 'publishAt' => '2026-12-01T10:00:00+00:00']);
+
+        $this->assertFalse($this->createAction()->replacesPublish($request));
     }
 
     /**
