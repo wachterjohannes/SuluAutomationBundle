@@ -11,7 +11,7 @@
 
 namespace Sulu\Bundle\AutomationBundle\RequestForPublishing;
 
-use Sulu\Content\Application\WorkflowTransitionRequest\Event\WorkflowTransitionRequestFinalizingEvent;
+use Sulu\Content\Application\WorkflowTransitionRequest\Event\WorkflowTransitionRequestSubmittingEvent;
 use Sulu\Content\Domain\Exception\InvalidWorkflowTransitionRequestDataException;
 
 /**
@@ -26,7 +26,7 @@ final class PublishAtRequestDataValidator
     {
     }
 
-    public function __invoke(WorkflowTransitionRequestFinalizingEvent $event): void
+    public function __invoke(WorkflowTransitionRequestSubmittingEvent $event): void
     {
         $data = $event->getData();
         if (true !== ($data[PublishAtAction::TOGGLE_KEY] ?? null)) {

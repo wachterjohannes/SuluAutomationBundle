@@ -13,7 +13,7 @@ namespace Sulu\Bundle\AutomationBundle\Tests\Unit\RequestForPublishing;
 
 use PHPUnit\Framework\TestCase;
 use Sulu\Bundle\AutomationBundle\RequestForPublishing\PublishAtRequestDataValidator;
-use Sulu\Content\Application\WorkflowTransitionRequest\Event\WorkflowTransitionRequestFinalizingEvent;
+use Sulu\Content\Application\WorkflowTransitionRequest\Event\WorkflowTransitionRequestSubmittingEvent;
 use Sulu\Content\Domain\Exception\InvalidWorkflowTransitionRequestDataException;
 use Sulu\Content\Domain\Model\WorkflowTransitionRequest\WorkflowTransitionRequest;
 
@@ -122,9 +122,9 @@ class PublishAtRequestDataValidatorTest extends TestCase
     /**
      * @param array<string, mixed> $data
      */
-    private function createEvent(array $data): WorkflowTransitionRequestFinalizingEvent
+    private function createEvent(array $data): WorkflowTransitionRequestSubmittingEvent
     {
-        return new WorkflowTransitionRequestFinalizingEvent(
+        return new WorkflowTransitionRequestSubmittingEvent(
             new WorkflowTransitionRequest('pages', 'page-uuid', 'en', 'review'),
             $data,
         );
